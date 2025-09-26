@@ -1,0 +1,84 @@
+/* Custom styles for GDPR Guide */
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Section transitions */
+.section-content {
+  transition: opacity 0.3s ease-in-out;
+}
+
+.section-content.hidden {
+  display: none;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.section-content:not(.hidden) {
+  display: block;
+  opacity: 1;
+  height: auto;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .bg-white {
+    background: white !important;
+    border: 1px solid #e5e7eb !important;
+  }
+  
+  .text-gray-600, .text-gray-700, .text-gray-500 {
+    color: #4b5563 !important;
+  }
+  
+  .text-blue-600, .text-blue-700, .text-blue-800 {
+    color: #1e40af !important;
+  }
+  
+  .bg-blue-50, .bg-gray-50, .bg-green-50, .bg-purple-50, .bg-indigo-50, .bg-red-50, .bg-yellow-50, .bg-orange-50 {
+    background: #f9fafb !important;
+    border: 1px solid #e5e7eb !important;
+  }
+  
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    font-weight: normal;
+  }
+  
+  .prose {
+    max-width: 100% !important;
+  }
+}
